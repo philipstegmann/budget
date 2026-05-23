@@ -3,279 +3,315 @@
 <head>
   <meta charset="UTF-8"/>
   <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"/>
-  <meta name="theme-color" content="#0b0f1a"/>
+  <meta name="theme-color" content="#1a2340"/>
   <meta name="apple-mobile-web-app-capable" content="yes"/>
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
   <meta name="apple-mobile-web-app-title" content="Familienbudget"/>
   <title>Familienbudget CH</title>
-
-  <!-- PWA Manifest inline via data URI -->
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Familienbudget%20CH%22%2C%22short_name%22%3A%22Budget%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230b0f1a%22%2C%22theme_color%22%3A%22%230b0f1a%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%2527http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%2527%2520viewBox%3D%270%200%20512%20512%2527%253E%253Crect%2520width%3D%2527512%2527%2520height%3D%2527512%2527%2520rx%3D%2527100%2527%2520fill%3D%2527%25230b0f1a%2527%2F%253E%253Ctext%2520x%3D%2527256%2527%2520y%3D%2527340%2527%2520text-anchor%3D%2527middle%2527%2520font-size%3D%2527300%2527%253E%25F0%259F%2587%25A8%25F0%259F%2587%25AD%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D"/>
-
-  <!-- Apple touch icon (inline SVG as data URI) -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%230b0f1a'/><text x='256' y='340' text-anchor='middle' font-size='300'>🇨🇭</text></svg>"/>
-
+  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22Familienbudget%20CH%22%2C%22short_name%22%3A%22Budget%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%231a2340%22%2C%22theme_color%22%3A%22%231a2340%22%2C%22orientation%22%3A%22portrait%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%2520xmlns%3D%2527http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%2527%2520viewBox%3D%270%200%20512%20512%2527%253E%253Crect%2520width%3D%2527512%2527%2520height%3D%2527512%2527%2520rx%3D%2527100%2527%2520fill%3D%2527%25231a2340%2527%2F%253E%253Ctext%2520x%3D%2527256%2527%2520y%3D%2527340%2527%2520text-anchor%3D%2527middle%2527%2520font-size%3D%2527300%2527%253E%25F0%259F%2587%25A8%25F0%259F%2587%25AD%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D"/>
+  <link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='100' fill='%231a2340'/><text x='256' y='340' text-anchor='middle' font-size='300'>🇨🇭</text></svg>"/>
   <link rel="preconnect" href="https://fonts.googleapis.com"/>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet"/>
-
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet"/>
   <style>
-    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
-    body{margin:0;background:#0b0f1a;color:#e2e8f0;overscroll-behavior:none;}
+    *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0;}
+    html,body{height:100%;overscroll-behavior:none;}
+    /* FIX 1: helles Design */
+    body{background:#f0f4ff;color:#1e2d4a;font-family:'Inter','Helvetica Neue',sans-serif;}
     input,select,button{font-family:inherit;}
-    input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1);opacity:0.5;}
-    ::-webkit-scrollbar{width:4px;}
-    ::-webkit-scrollbar-track{background:transparent;}
-    ::-webkit-scrollbar-thumb{background:#334155;border-radius:2px;}
+    input[type=date]::-webkit-calendar-picker-indicator{opacity:0.5;}
+    /* FIX 2: safe-area für Menüleiste */
+    #nav-bar{padding-bottom:max(env(safe-area-inset-bottom),8px);}
+    #root{padding-bottom:calc(64px + max(env(safe-area-inset-bottom),8px));}
     @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
-    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-    .fade-in{animation:fadeIn 0.25s ease forwards;}
-    #root{min-height:100vh;}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    .fade{animation:fadeIn 0.2s ease forwards;}
+    /* scrollbars */
+    ::-webkit-scrollbar{width:3px;}
+    ::-webkit-scrollbar-thumb{background:#c7d2e8;border-radius:2px;}
   </style>
-
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react/18.2.0/umd/react.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/react-dom/18.2.0/umd/react-dom.production.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.23.2/babel.min.js"></script>
 </head>
 <body>
 <div id="root"></div>
-
 <script type="text/babel">
 const { useState, useEffect, useRef, useCallback } = React;
 
-// ─── Constants ───────────────────────────────────────────────────────────────
-const STORAGE_KEY = "familienplaner_v2";
-const MONTHS_DE = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+const STORAGE_KEY = "familienplaner_v3";
+const MONTHS = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
 
-const DEFAULT_CATEGORIES = [
-  { id:"lebensmittel", name:"Lebensmittel",       color:"#4ade80", icon:"🛒" },
-  { id:"miete",        name:"Miete & Nebenkosten", color:"#60a5fa", icon:"🏠" },
-  { id:"transport",    name:"Transport",           color:"#f59e0b", icon:"🚗" },
-  { id:"versicherung", name:"Versicherungen",      color:"#a78bfa", icon:"🛡️" },
-  { id:"freizeit",     name:"Freizeit & Kind",     color:"#f472b6", icon:"🎠" },
-  { id:"gesundheit",   name:"Gesundheit",          color:"#34d399", icon:"💊" },
-  { id:"kleidung",     name:"Kleidung",            color:"#fb923c", icon:"👕" },
-  { id:"sonstiges",    name:"Sonstiges",           color:"#94a3b8", icon:"📦" },
+const DEFAULT_CATS = [
+  {id:"lebensmittel", name:"Lebensmittel",       color:"#16a34a", icon:"🛒"},
+  {id:"miete",        name:"Miete & Nebenkosten", color:"#2563eb", icon:"🏠"},
+  {id:"transport",    name:"Transport",           color:"#d97706", icon:"🚗"},
+  {id:"versicherung", name:"Versicherungen",      color:"#7c3aed", icon:"🛡️"},
+  {id:"freizeit",     name:"Freizeit & Kind",     color:"#db2777", icon:"🎠"},
+  {id:"gesundheit",   name:"Gesundheit",          color:"#0891b2", icon:"💊"},
+  {id:"kleidung",     name:"Kleidung",            color:"#ea580c", icon:"👕"},
+  {id:"sonstiges",    name:"Sonstiges",           color:"#64748b", icon:"📦"},
 ];
 
-const DEFAULT_STATE = {
-  categories: DEFAULT_CATEGORIES,
-  budgets: { lebensmittel:900, miete:2200, transport:350, versicherung:600, freizeit:400, gesundheit:300, kleidung:200, sonstiges:200 },
-  income: { adult1:6500, adult2:5500, child:200 },
-  transactions: [],
+const DEFAULT = {
+  categories: DEFAULT_CATS,
+  budgets: {lebensmittel:900,miete:2200,transport:350,versicherung:600,freizeit:400,gesundheit:300,kleidung:200,sonstiges:200},
+  income: {adult1:6500,adult2:5500,child:200},
+  transactions:[],
 };
 
-// ─── Helpers ─────────────────────────────────────────────────────────────────
-function loadState() {
-  try { const s = localStorage.getItem(STORAGE_KEY); return s ? JSON.parse(s) : DEFAULT_STATE; }
-  catch { return DEFAULT_STATE; }
-}
-function saveState(s) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(s)); } catch {} }
-function nowMonth() { const d = new Date(); return { month:d.getMonth(), year:d.getFullYear() }; }
-function fmt(n) { return "CHF\u00a0" + Number(n).toLocaleString("de-CH", { minimumFractionDigits:2, maximumFractionDigits:2 }); }
-function pct(spent, budget) { return budget > 0 ? Math.min((spent/budget)*100, 100) : 0; }
-function today() { return new Date().toISOString().slice(0,10); }
+function load() { try{const s=localStorage.getItem(STORAGE_KEY);return s?JSON.parse(s):DEFAULT;}catch{return DEFAULT;} }
+function save(s){ try{localStorage.setItem(STORAGE_KEY,JSON.stringify(s));}catch{} }
+function nowM(){ const d=new Date();return{month:d.getMonth(),year:d.getFullYear()}; }
+function fmt(n){ return "CHF\u00a0"+Number(n).toLocaleString("de-CH",{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function pct(s,b){ return b>0?Math.min((s/b)*100,100):0; }
+function toDay(){ return new Date().toISOString().slice(0,10); }
 
-// ─── Receipt Scanner ──────────────────────────────────────────────────────────
-async function scanReceipt(base64Image, categories) {
-  const catList = categories.map(c => c.name).join(", ");
-  const res = await fetch("https://api.anthropic.com/v1/messages", {
+/* ── MIME detection: preserve actual file type for API ── */
+function fileMime(file){
+  if(file.type&&file.type.startsWith("image/")) return file.type;
+  const ext=(file.name||"").split(".").pop().toLowerCase();
+  return {jpg:"image/jpeg",jpeg:"image/jpeg",png:"image/png",gif:"image/gif",webp:"image/webp"}[ext]||"image/jpeg";
+}
+
+/* ── FIX 3: Scanner — use fetch with proper CORS + mime type ── */
+async function scanReceipt(b64,mime,cats){
+  const catList=cats.map(c=>c.name).join(", ");
+  const res = await fetch("https://api.anthropic.com/v1/messages",{
     method:"POST",
-    headers:{ "Content-Type":"application/json" },
-    body: JSON.stringify({
+    headers:{"Content-Type":"application/json","anthropic-dangerous-direct-browser-access":"true"},
+    body:JSON.stringify({
       model:"claude-sonnet-4-20250514",
       max_tokens:1000,
-      messages:[{ role:"user", content:[
-        { type:"image", source:{ type:"base64", media_type:"image/jpeg", data:base64Image } },
-        { type:"text", text:`Du bist ein Kassenbon-Analysesystem für die Schweiz. Extrahiere alle Produkte und Preise.
+      messages:[{role:"user",content:[
+        {type:"image",source:{type:"base64",media_type:mime,data:b64}},
+        {type:"text",text:`Du bist ein Kassenbon-Analysesystem für die Schweiz. Extrahiere alle Produkte und Preise.
 Weise jedes Produkt einer dieser Kategorien zu: ${catList}.
 Antworte NUR mit einem JSON-Array, kein Markdown, keine Erklärung:
 [{"name":"Produktname","price":1.99,"category":"Kategoriename"}]
-Preise in CHF. Wenn kein Preis erkennbar, setze 0. Nutze Schweizer Deutsch.` }
+Preise in CHF. Wenn kein Preis erkennbar, setze 0. Nutze Schweizer Deutsch.`}
       ]}]
     })
   });
-  const data = await res.json();
-  const text = (data.content||[]).map(b=>b.text||"").join("");
-  return JSON.parse(text.replace(/```json|```/g,"").trim());
+  if(!res.ok){const e=await res.text();throw new Error(`API ${res.status}: ${e.slice(0,120)}`);}
+  const data=await res.json();
+  const text=(data.content||[]).map(b=>b.text||"").join("");
+  const clean=text.replace(/```json|```/g,"").trim();
+  const start=clean.indexOf("["),end=clean.lastIndexOf("]");
+  if(start<0||end<0) throw new Error("Kein JSON-Array in Antwort: "+clean.slice(0,80));
+  return JSON.parse(clean.slice(start,end+1));
 }
 
-// ─── Sub-components ───────────────────────────────────────────────────────────
-function RadialProgress({ value, size=80, stroke=8, color }) {
-  const r = (size-stroke)/2, circ = 2*Math.PI*r, dash = (value/100)*circ;
-  return (
-    <svg width={size} height={size} style={{transform:"rotate(-90deg)"}}>
-      <circle cx={size/2} cy={size/2} r={r} fill="none" stroke="rgba(255,255,255,0.08)" strokeWidth={stroke}/>
+/* ── Colours / tokens (light theme) ── */
+const C = {
+  bg:     "#f0f4ff",
+  surface:"#ffffff",
+  card:   "#ffffff",
+  border: "#e2e8f4",
+  text:   "#1e2d4a",
+  sub:    "#64748b",
+  muted:  "#94a3b8",
+  primary:"#2563eb",
+  primaryDark:"#1d4ed8",
+  danger: "#dc2626",
+  green:  "#16a34a",
+  navBg:  "#ffffff",
+  hdrBg:  "#1e3a6e",
+  hdrText:"#ffffff",
+  hdrSub: "#93c5fd",
+  inpBg:  "#f8faff",
+  inpBorder:"#cbd5e8",
+};
+
+const S = {
+  app:   {minHeight:"100vh",background:C.bg,color:C.text,fontFamily:"'Inter','Helvetica Neue',sans-serif"},
+  hdr:   {background:C.hdrBg,padding:"18px 20px 14px",position:"sticky",top:0,zIndex:50,
+          boxShadow:"0 2px 12px rgba(30,58,110,0.18)"},
+  hT:    {fontSize:20,fontWeight:700,color:C.hdrText,fontFamily:"'Playfair Display',serif",letterSpacing:"-0.3px"},
+  hS:    {fontSize:11,color:C.hdrSub,marginTop:2,letterSpacing:"0.04em"},
+  nav:   {position:"fixed",bottom:0,left:0,right:0,background:C.navBg,borderTop:"1px solid "+C.border,
+          display:"flex",zIndex:50,boxShadow:"0 -2px 12px rgba(0,0,0,0.07)"},
+  nBtn:  (a)=>({flex:1,padding:"10px 4px 6px",background:"none",border:"none",
+          color:a?C.primary:C.muted,cursor:"pointer",fontSize:10,letterSpacing:"0.06em",
+          textTransform:"uppercase",display:"flex",flexDirection:"column",alignItems:"center",gap:3,
+          borderTop:a?"2px solid "+C.primary:"2px solid transparent",transition:"all 0.15s",fontFamily:"inherit"}),
+  sec:   {padding:"20px 16px 0"},
+  card:  {background:C.card,border:"1px solid "+C.border,borderRadius:16,padding:20,marginBottom:14,
+          boxShadow:"0 1px 4px rgba(30,58,110,0.06)"},
+  lbl:   {fontSize:11,color:C.sub,textTransform:"uppercase",letterSpacing:"0.1em",marginBottom:6,fontWeight:500},
+  inp:   {width:"100%",background:C.inpBg,border:"1px solid "+C.inpBorder,borderRadius:10,color:C.text,
+          padding:"10px 12px",fontSize:15,fontFamily:"inherit",outline:"none",boxSizing:"border-box"},
+  sel:   {width:"100%",background:C.inpBg,border:"1px solid "+C.inpBorder,borderRadius:10,color:C.text,
+          padding:"10px 12px",fontSize:15,fontFamily:"inherit",outline:"none",boxSizing:"border-box"},
+  btn:   (v="primary")=>({
+    background:v==="primary"?C.primary:v==="danger"?"rgba(220,38,38,0.08)":"rgba(30,58,110,0.06)",
+    color:v==="danger"?C.danger:v==="primary"?"#fff":C.text,
+    border:v==="danger"?"1px solid rgba(220,38,38,0.25)":"1px solid "+C.border,
+    borderRadius:10,padding:"10px 18px",fontSize:13,cursor:"pointer",fontFamily:"inherit",
+    transition:"all 0.15s",whiteSpace:"nowrap",fontWeight:500
+  }),
+  bigN:  {fontSize:28,fontWeight:700,fontFamily:"'Playfair Display',serif",letterSpacing:"-0.5px"},
+  row:   {display:"flex",alignItems:"center",gap:10},
+  btw:   {display:"flex",justifyContent:"space-between",alignItems:"center"},
+};
+
+function Radial({value,size=72,stroke=7,color}){
+  const r=(size-stroke)/2,circ=2*Math.PI*r,dash=(value/100)*circ;
+  return(
+    <svg width={size} height={size} style={{transform:"rotate(-90deg)",flexShrink:0}}>
+      <circle cx={size/2} cy={size/2} r={r} fill="none" stroke={C.border} strokeWidth={stroke}/>
       <circle cx={size/2} cy={size/2} r={r} fill="none" stroke={color} strokeWidth={stroke}
         strokeDasharray={`${dash} ${circ}`} strokeLinecap="round"
-        style={{transition:"stroke-dasharray 0.6s cubic-bezier(.4,0,.2,1)"}}/>
+        style={{transition:"stroke-dasharray 0.6s ease"}}/>
     </svg>
   );
 }
 
-function Bar({ name, icon, color, spent, budget }) {
-  const p = pct(spent,budget), over = spent>budget;
-  return (
-    <div style={{marginBottom:14}}>
-      <div style={{display:"flex",justifyContent:"space-between",alignItems:"center",marginBottom:4}}>
-        <span style={{fontSize:13,color:"#cbd5e1"}}>{icon} {name}</span>
-        <span style={{fontSize:12,color:over?"#f87171":"#94a3b8"}}>{fmt(spent)} / {fmt(budget)}</span>
+function Bar({name,icon,color,spent,budget}){
+  const p=pct(spent,budget),over=spent>budget;
+  return(
+    <div style={{marginBottom:12}}>
+      <div style={{...S.btw,marginBottom:4}}>
+        <span style={{fontSize:13,color:C.text}}>{icon} {name}</span>
+        <span style={{fontSize:12,color:over?C.danger:C.sub}}>{fmt(spent)} / {fmt(budget)}</span>
       </div>
-      <div style={{height:6,borderRadius:99,background:"rgba(255,255,255,0.08)",overflow:"hidden"}}>
-        <div style={{height:"100%",width:`${p}%`,borderRadius:99,background:over?"#f87171":color,transition:"width 0.5s ease"}}/>
+      <div style={{height:5,borderRadius:99,background:C.border,overflow:"hidden"}}>
+        <div style={{height:"100%",width:`${p}%`,borderRadius:99,background:over?C.danger:color,transition:"width 0.4s ease"}}/>
       </div>
     </div>
   );
 }
 
-// ─── Styles ───────────────────────────────────────────────────────────────────
-const S = {
-  app:    { minHeight:"100vh", background:"#0b0f1a", color:"#e2e8f0", fontFamily:"'DM Mono','Courier New',monospace", paddingBottom:80 },
-  hdr:    { background:"linear-gradient(135deg,#0f172a,#1e293b)", borderBottom:"1px solid rgba(255,255,255,0.06)", padding:"20px 20px 16px", position:"sticky", top:0, zIndex:50 },
-  hTitle: { fontSize:20, fontWeight:700, letterSpacing:"-0.5px", fontFamily:"'Playfair Display',serif", color:"#f8fafc" },
-  hSub:   { fontSize:11, color:"#64748b", marginTop:2, letterSpacing:"0.05em" },
-  nav:    { position:"fixed", bottom:0, left:0, right:0, background:"#0f172a", borderTop:"1px solid rgba(255,255,255,0.06)", display:"flex", zIndex:50, paddingBottom:"env(safe-area-inset-bottom,0)" },
-  navBtn: (a) => ({ flex:1, padding:"12px 4px 10px", background:"none", border:"none", color:a?"#60a5fa":"#475569", cursor:"pointer", fontSize:10, letterSpacing:"0.08em", textTransform:"uppercase", display:"flex", flexDirection:"column", alignItems:"center", gap:4, borderTop:a?"2px solid #60a5fa":"2px solid transparent", transition:"all 0.2s" }),
-  sec:    { padding:"20px 16px 0" },
-  card:   { background:"rgba(255,255,255,0.04)", border:"1px solid rgba(255,255,255,0.07)", borderRadius:16, padding:20, marginBottom:16 },
-  lbl:    { fontSize:11, color:"#64748b", textTransform:"uppercase", letterSpacing:"0.1em", marginBottom:6 },
-  inp:    { width:"100%", background:"rgba(255,255,255,0.05)", border:"1px solid rgba(255,255,255,0.1)", borderRadius:10, color:"#e2e8f0", padding:"10px 12px", fontSize:14, fontFamily:"inherit", outline:"none", boxSizing:"border-box" },
-  sel:    { width:"100%", background:"#1e293b", border:"1px solid rgba(255,255,255,0.1)", borderRadius:10, color:"#e2e8f0", padding:"10px 12px", fontSize:14, fontFamily:"inherit", outline:"none", boxSizing:"border-box" },
-  btn:    (v="primary") => ({ background:v==="primary"?"linear-gradient(135deg,#3b82f6,#6366f1)":v==="danger"?"rgba(239,68,68,0.15)":"rgba(255,255,255,0.07)", color:v==="danger"?"#f87171":"#f8fafc", border:v==="danger"?"1px solid rgba(239,68,68,0.3)":"1px solid rgba(255,255,255,0.1)", borderRadius:10, padding:"10px 18px", fontSize:13, cursor:"pointer", fontFamily:"inherit", transition:"all 0.2s", whiteSpace:"nowrap" }),
-  bigN:   { fontSize:32, fontWeight:700, fontFamily:"'Playfair Display',serif", letterSpacing:"-1px" },
-  row:    { display:"flex", alignItems:"center", gap:12 },
-  btw:    { display:"flex", justifyContent:"space-between", alignItems:"center" },
-};
+function App(){
+  const [state,setState]=useState(load);
+  const [tab,setTab]=useState("dashboard");
+  const [month,setMonth]=useState(nowM);
+  const [scanItems,setScanItems]=useState([]);
+  const [scanning,setScanning]=useState(false);
+  const [scanErr,setScanErr]=useState("");
+  const [showCat,setShowCat]=useState(false);
+  const [newCat,setNewCat]=useState({name:"",icon:"📌",color:"#2563eb"});
+  const [showTx,setShowTx]=useState(false);
+  const [newTx,setNewTx]=useState({name:"",amount:"",category:"",date:toDay()});
+  const [editBudget,setEditBudget]=useState(null);
+  const [editInc,setEditInc]=useState(false);
+  // FIX 4: income edit als String-State damit leeres Feld & Dezimalzeichen funktionieren
+  const [incEdit,setIncEdit]=useState({adult1:"",adult2:"",child:""});
+  const fileRef=useRef();
 
-// ─── App ─────────────────────────────────────────────────────────────────────
-function App() {
-  const [state,   setState]   = useState(loadState);
-  const [tab,     setTab]     = useState("dashboard");
-  const [month,   setMonth]   = useState(nowMonth);
-  const [scanItems, setScanItems] = useState([]);
-  const [scanning,  setScanning]  = useState(false);
-  const [scanErr,   setScanErr]   = useState("");
-  const [showCat,   setShowCat]   = useState(false);
-  const [newCat,    setNewCat]    = useState({name:"",icon:"📌",color:"#60a5fa"});
-  const [showTx,    setShowTx]    = useState(false);
-  const [newTx,     setNewTx]     = useState({name:"",amount:"",category:"",date:today()});
-  const [editBudget,setEditBudget]= useState(null);
-  const [editInc,   setEditInc]   = useState(false);
-  const [incEdit,   setIncEdit]   = useState({});
-  const fileRef = useRef();
+  useEffect(()=>save(state),[state]);
 
-  useEffect(() => saveState(state), [state]);
+  const monthTxs=state.transactions.filter(t=>t.month===month.month&&t.year===month.year);
+  const spent={};
+  state.categories.forEach(c=>{spent[c.id]=0;});
+  monthTxs.forEach(t=>{if(spent[t.category]!==undefined)spent[t.category]+=t.amount;});
+  const totalBudget=Object.values(state.budgets).reduce((a,b)=>a+b,0);
+  const totalSpent=monthTxs.reduce((a,t)=>a+t.amount,0);
+  const totalIncome=Object.values(state.income).reduce((a,b)=>a+b,0);
 
-  // derived
-  const monthTxs = state.transactions.filter(t => t.month===month.month && t.year===month.year);
-  const spent = {};
-  state.categories.forEach(c => { spent[c.id]=0; });
-  monthTxs.forEach(t => { if(spent[t.category]!==undefined) spent[t.category]+=t.amount; });
-  const totalBudget  = Object.values(state.budgets).reduce((a,b)=>a+b,0);
-  const totalSpent   = monthTxs.reduce((a,t)=>a+t.amount,0);
-  const totalIncome  = Object.values(state.income).reduce((a,b)=>a+b,0);
-
-  // ── scan ──
-  const handleFile = useCallback(async file => {
-    if(!file) return;
-    setScanErr(""); setScanItems([]); setScanning(true);
-    try {
-      const b64 = await new Promise((res,rej) => {
-        const r = new FileReader();
-        r.onload = () => res(r.result.split(",")[1]);
-        r.onerror = rej;
+  /* ── scan ── */
+  const handleFile=useCallback(async file=>{
+    if(!file)return;
+    setScanErr("");setScanItems([]);setScanning(true);
+    try{
+      const mime=fileMime(file);
+      const b64=await new Promise((res,rej)=>{
+        const r=new FileReader();
+        r.onload=()=>res(r.result.split(",")[1]);
+        r.onerror=()=>rej(new Error("Datei konnte nicht gelesen werden"));
         r.readAsDataURL(file);
       });
-      const items = await scanReceipt(b64, state.categories);
-      setScanItems(items.map((it,i) => ({
-        ...it, id:i, selected:true, date:today(),
-        catId: state.categories.find(c=>c.name.toLowerCase()===it.category?.toLowerCase())?.id || "sonstiges"
+      const items=await scanReceipt(b64,mime,state.categories);
+      setScanItems(items.map((it,i)=>({
+        ...it,id:i,selected:true,date:toDay(),
+        catId:state.categories.find(c=>c.name.toLowerCase()===it.category?.toLowerCase())?.id||"sonstiges"
       })));
-    } catch(e) { setScanErr("Scan fehlgeschlagen: "+e.message); }
-    finally { setScanning(false); }
-  }, [state.categories]);
+    }catch(e){setScanErr(e.message||"Unbekannter Fehler");}
+    finally{setScanning(false);}
+  },[state.categories]);
 
-  const importScan = () => {
-    const add = scanItems.filter(i=>i.selected&&i.price>0).map(i=>({
-      id:Date.now()+Math.random(), name:i.name, amount:i.price,
-      category:i.catId, date:i.date, month:month.month, year:month.year
+  const importScan=()=>{
+    const add=scanItems.filter(i=>i.selected&&i.price>0).map(i=>({
+      id:Date.now()+Math.random(),name:i.name,amount:i.price,
+      category:i.catId,date:i.date,month:month.month,year:month.year
     }));
     setState(s=>({...s,transactions:[...s.transactions,...add]}));
-    setScanItems([]); setTab("transactions");
+    setScanItems([]);setTab("transactions");
   };
 
-  // ── tx ──
-  const addTx = () => {
-    if(!newTx.name||!newTx.amount||!newTx.category) return;
-    const d = new Date(newTx.date);
+  /* ── tx ── */
+  const addTx=()=>{
+    if(!newTx.name||!newTx.amount||!newTx.category)return;
+    const d=new Date(newTx.date);
     setState(s=>({...s,transactions:[...s.transactions,{
-      id:Date.now(), name:newTx.name, amount:parseFloat(newTx.amount),
-      category:newTx.category, date:newTx.date, month:d.getMonth(), year:d.getFullYear()
+      id:Date.now(),name:newTx.name,amount:parseFloat(newTx.amount),
+      category:newTx.category,date:newTx.date,month:d.getMonth(),year:d.getFullYear()
     }]}));
-    setNewTx({name:"",amount:"",category:"",date:today()}); setShowTx(false);
+    setNewTx({name:"",amount:"",category:"",date:toDay()});setShowTx(false);
   };
-  const delTx = id => setState(s=>({...s,transactions:s.transactions.filter(t=>t.id!==id)}));
+  const delTx=id=>setState(s=>({...s,transactions:s.transactions.filter(t=>t.id!==id)}));
 
-  // ── categories ──
-  const addCat = () => {
-    if(!newCat.name) return;
-    const id = newCat.name.toLowerCase().replace(/\s+/g,"_")+"_"+Date.now();
-    setState(s=>({...s, categories:[...s.categories,{id,...newCat}], budgets:{...s.budgets,[id]:100}}));
-    setNewCat({name:"",icon:"📌",color:"#60a5fa"}); setShowCat(false);
+  /* ── cats ── */
+  const addCat=()=>{
+    if(!newCat.name)return;
+    const id=newCat.name.toLowerCase().replace(/\s+/g,"_")+"_"+Date.now();
+    setState(s=>({...s,categories:[...s.categories,{id,...newCat}],budgets:{...s.budgets,[id]:100}}));
+    setNewCat({name:"",icon:"📌",color:"#2563eb"});setShowCat(false);
   };
-  const delCat = id => setState(s=>({...s,
+  const delCat=id=>setState(s=>({
+    ...s,
     categories:s.categories.filter(c=>c.id!==id),
     transactions:s.transactions.map(t=>t.category===id?{...t,category:"sonstiges"}:t)
   }));
 
-  const prevMonth = () => setMonth(m => { let mo=m.month-1,yr=m.year; if(mo<0){mo=11;yr--;} return {month:mo,year:yr}; });
-  const nextMonth = () => setMonth(m => { let mo=m.month+1,yr=m.year; if(mo>11){mo=0;yr++;} return {month:mo,year:yr}; });
+  const prevM=()=>setMonth(m=>{let mo=m.month-1,yr=m.year;if(mo<0){mo=11;yr--;}return{month:mo,year:yr};});
+  const nextM=()=>setMonth(m=>{let mo=m.month+1,yr=m.year;if(mo>11){mo=0;yr++;}return{month:mo,year:yr};});
 
-  return (
+  return(
     <div style={S.app}>
-      {/* ── HEADER ── */}
+      {/* HEADER */}
       <div style={S.hdr}>
         <div style={S.btw}>
           <div>
-            <div style={S.hTitle}>Familienbudget 🇨🇭</div>
-            <div style={S.hSub}>2 Erwachsene · 1 Kind · {MONTHS_DE[month.month]} {month.year}</div>
+            <div style={S.hT}>Familienbudget 🇨🇭</div>
+            <div style={S.hS}>2 Erwachsene · 1 Kind · {MONTHS[month.month]} {month.year}</div>
           </div>
           <div style={S.row}>
-            <button style={{...S.btn("ghost"),padding:"6px 12px",fontSize:16}} onClick={prevMonth}>‹</button>
-            <button style={{...S.btn("ghost"),padding:"6px 12px",fontSize:16}} onClick={nextMonth}>›</button>
+            <button style={{...S.btn("ghost"),padding:"6px 13px",fontSize:17,color:"#fff",border:"1px solid rgba(255,255,255,0.25)"}} onClick={prevM}>‹</button>
+            <button style={{...S.btn("ghost"),padding:"6px 13px",fontSize:17,color:"#fff",border:"1px solid rgba(255,255,255,0.25)"}} onClick={nextM}>›</button>
           </div>
         </div>
       </div>
 
-      {/* ── DASHBOARD ── */}
-      {tab==="dashboard" && (
-        <div style={S.sec} className="fade-in">
-          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,marginBottom:16}}>
-            <div style={{...S.card,margin:0}}>
+      {/* DASHBOARD */}
+      {tab==="dashboard"&&(
+        <div style={S.sec} className="fade">
+          <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:12,marginBottom:14}}>
+            <div style={{...S.card,margin:0,borderTop:"3px solid "+C.green}}>
               <div style={S.lbl}>Einkommen</div>
-              <div style={{...S.bigN,color:"#4ade80",fontSize:22}}>{fmt(totalIncome)}</div>
-              <div style={{fontSize:11,color:"#64748b",marginTop:4}}>pro Monat</div>
+              <div style={{...S.bigN,color:C.green,fontSize:20}}>{fmt(totalIncome)}</div>
+              <div style={{fontSize:11,color:C.muted,marginTop:3}}>pro Monat</div>
             </div>
-            <div style={{...S.card,margin:0}}>
+            <div style={{...S.card,margin:0,borderTop:"3px solid "+C.primary}}>
               <div style={S.lbl}>Ausgaben</div>
-              <div style={{...S.bigN,color:totalSpent>totalBudget?"#f87171":"#f8fafc",fontSize:22}}>{fmt(totalSpent)}</div>
-              <div style={{fontSize:11,color:"#64748b",marginTop:4}}>von {fmt(totalBudget)}</div>
+              <div style={{...S.bigN,color:totalSpent>totalBudget?C.danger:C.text,fontSize:20}}>{fmt(totalSpent)}</div>
+              <div style={{fontSize:11,color:C.muted,marginTop:3}}>von {fmt(totalBudget)}</div>
             </div>
           </div>
 
-          <div style={{...S.card,background:"linear-gradient(135deg,rgba(59,130,246,0.15),rgba(99,102,241,0.15))",border:"1px solid rgba(99,102,241,0.3)"}}>
+          <div style={{...S.card,background:"linear-gradient(135deg,#1e3a6e,#2563eb)",border:"none",color:"#fff"}}>
             <div style={S.btw}>
               <div>
-                <div style={S.lbl}>Verfügbar</div>
-                <div style={{...S.bigN,color:totalIncome-totalSpent>=0?"#4ade80":"#f87171"}}>{fmt(totalIncome-totalSpent)}</div>
+                <div style={{fontSize:11,color:"rgba(255,255,255,0.65)",textTransform:"uppercase",letterSpacing:"0.1em",marginBottom:4}}>Verfügbar</div>
+                <div style={{...S.bigN,color:totalIncome-totalSpent>=0?"#86efac":"#fca5a5"}}>{fmt(totalIncome-totalSpent)}</div>
               </div>
-              <RadialProgress value={pct(totalSpent,totalIncome)} size={70} stroke={7} color="#60a5fa"/>
+              <Radial value={pct(totalSpent,totalIncome)} size={68} stroke={6} color="#86efac"/>
             </div>
           </div>
 
           <div style={S.card}>
-            <div style={{...S.btw,marginBottom:16}}>
-              <div style={{fontSize:14,fontWeight:600,color:"#f8fafc"}}>Kategorien</div>
-              <div style={{fontSize:11,color:"#64748b"}}>{MONTHS_DE[month.month]}</div>
+            <div style={{...S.btw,marginBottom:14}}>
+              <div style={{fontSize:14,fontWeight:600}}>Kategorien</div>
+              <div style={{fontSize:11,color:C.muted}}>{MONTHS[month.month]}</div>
             </div>
             {state.categories.map(c=>(
               <Bar key={c.id} name={c.name} icon={c.icon} color={c.color} spent={spent[c.id]||0} budget={state.budgets[c.id]||0}/>
@@ -283,17 +319,17 @@ function App() {
           </div>
 
           <div style={S.card}>
-            <div style={{fontSize:14,fontWeight:600,color:"#f8fafc",marginBottom:14}}>Letzte Buchungen</div>
-            {monthTxs.length===0 && <div style={{color:"#475569",fontSize:13}}>Keine Buchungen</div>}
-            {[...monthTxs].reverse().slice(0,5).map(t => {
-              const cat = state.categories.find(c=>c.id===t.category);
-              return (
-                <div key={t.id} style={{...S.btw,paddingBottom:10,marginBottom:10,borderBottom:"1px solid rgba(255,255,255,0.05)"}}>
+            <div style={{fontSize:14,fontWeight:600,marginBottom:12}}>Letzte Buchungen</div>
+            {monthTxs.length===0&&<div style={{color:C.muted,fontSize:13}}>Keine Buchungen diesen Monat</div>}
+            {[...monthTxs].reverse().slice(0,5).map(t=>{
+              const cat=state.categories.find(c=>c.id===t.category);
+              return(
+                <div key={t.id} style={{...S.btw,paddingBottom:10,marginBottom:10,borderBottom:"1px solid "+C.border}}>
                   <div>
-                    <div style={{fontSize:13,color:"#e2e8f0"}}>{t.name}</div>
-                    <div style={{fontSize:11,color:"#64748b",marginTop:2}}>{cat?.icon} {cat?.name} · {t.date}</div>
+                    <div style={{fontSize:13}}>{t.name}</div>
+                    <div style={{fontSize:11,color:C.muted,marginTop:2}}>{cat?.icon} {cat?.name} · {t.date}</div>
                   </div>
-                  <div style={{color:"#f87171",fontSize:14,fontWeight:600}}>-{fmt(t.amount)}</div>
+                  <div style={{color:C.danger,fontSize:14,fontWeight:600}}>-{fmt(t.amount)}</div>
                 </div>
               );
             })}
@@ -301,62 +337,67 @@ function App() {
         </div>
       )}
 
-      {/* ── SCANNER ── */}
-      {tab==="scanner" && (
-        <div style={S.sec} className="fade-in">
+      {/* SCANNER */}
+      {tab==="scanner"&&(
+        <div style={S.sec} className="fade">
           <div style={S.card}>
-            <div style={{fontSize:15,fontWeight:600,color:"#f8fafc",marginBottom:6}}>Kassenbon scannen</div>
-            <div style={{fontSize:12,color:"#64748b",marginBottom:16}}>KI erkennt Produkte & Preise automatisch — Kategorie überschreibbar</div>
-            <input ref={fileRef} type="file" accept="image/*" style={{display:"none"}} onChange={e=>handleFile(e.target.files[0])}/>
+            <div style={{fontSize:15,fontWeight:600,marginBottom:4}}>Kassenbon scannen</div>
+            <div style={{fontSize:12,color:C.sub,marginBottom:16}}>KI erkennt Produkte & Preise — Kategorie überschreibbar</div>
+            <input ref={fileRef} type="file" accept="image/*" style={{display:"none"}}
+              onChange={e=>handleFile(e.target.files[0])}/>
             <div style={{display:"grid",gridTemplateColumns:"1fr 1fr",gap:10}}>
               <button style={{...S.btn(),padding:14,fontSize:13,textAlign:"center"}}
-                onClick={()=>{ fileRef.current.removeAttribute("capture"); fileRef.current.click(); }}>
+                onClick={()=>{fileRef.current.removeAttribute("capture");fileRef.current.click();}}>
                 📁 Datei
               </button>
               <button style={{...S.btn(),padding:14,fontSize:13,textAlign:"center"}}
-                onClick={()=>{ fileRef.current.setAttribute("capture","environment"); fileRef.current.click(); }}>
+                onClick={()=>{fileRef.current.setAttribute("capture","environment");fileRef.current.click();}}>
                 📷 Kamera
               </button>
             </div>
           </div>
 
-          {scanning && (
-            <div style={{...S.card,textAlign:"center"}}>
-              <div style={{fontSize:28,marginBottom:10,display:"inline-block",animation:"spin 1s linear infinite"}}>⊙</div>
-              <div style={{fontSize:13,color:"#94a3b8"}}>KI analysiert Kassenbon…</div>
+          {scanning&&(
+            <div style={{...S.card,textAlign:"center",padding:30}}>
+              <div style={{fontSize:30,marginBottom:10,display:"inline-block",animation:"spin 1s linear infinite"}}>⊙</div>
+              <div style={{fontSize:13,color:C.sub}}>KI analysiert Kassenbon…</div>
             </div>
           )}
 
-          {scanErr && (
-            <div style={{...S.card,background:"rgba(239,68,68,0.1)",border:"1px solid rgba(239,68,68,0.3)"}}>
-              <div style={{color:"#f87171",fontSize:13}}>{scanErr}</div>
+          {scanErr&&(
+            <div style={{...S.card,background:"#fef2f2",border:"1px solid #fecaca"}}>
+              <div style={{color:C.danger,fontSize:13,fontWeight:500,marginBottom:4}}>Scan fehlgeschlagen</div>
+              <div style={{color:"#b91c1c",fontSize:12}}>{scanErr}</div>
+              <div style={{fontSize:11,color:C.muted,marginTop:8}}>
+                Hinweis: Die App benötigt HTTPS und einen gültigen API-Zugang. Stelle sicher, dass die Datei auf einem Webserver gehostet wird (z.B. Netlify).
+              </div>
             </div>
           )}
 
-          {scanItems.length>0 && (
+          {scanItems.length>0&&(
             <div style={S.card}>
               <div style={{...S.btw,marginBottom:14}}>
-                <div style={{fontSize:14,fontWeight:600,color:"#f8fafc"}}>{scanItems.filter(i=>i.selected).length} Produkte erkannt</div>
+                <div style={{fontSize:14,fontWeight:600}}>{scanItems.filter(i=>i.selected).length} Produkte erkannt</div>
                 <button style={S.btn()} onClick={importScan}>Importieren</button>
               </div>
               {scanItems.map((item,idx)=>(
-                <div key={item.id} style={{background:"rgba(255,255,255,0.03)",borderRadius:12,padding:12,marginBottom:8,border:"1px solid rgba(255,255,255,0.06)"}}>
+                <div key={item.id} style={{background:"#f8faff",borderRadius:12,padding:12,marginBottom:8,border:"1px solid "+C.border}}>
                   <div style={{...S.btw,marginBottom:8}}>
                     <div style={{display:"flex",alignItems:"center",gap:8,flex:1,minWidth:0}}>
                       <input type="checkbox" checked={item.selected}
                         onChange={e=>setScanItems(items=>items.map((it,i)=>i===idx?{...it,selected:e.target.checked}:it))}
-                        style={{accentColor:"#60a5fa",width:16,height:16,flexShrink:0}}/>
+                        style={{accentColor:C.primary,width:16,height:16,flexShrink:0}}/>
                       <input value={item.name}
                         onChange={e=>setScanItems(items=>items.map((it,i)=>i===idx?{...it,name:e.target.value}:it))}
-                        style={{...S.inp,fontSize:13,padding:"4px 8px",flex:1}}/>
+                        style={{...S.inp,fontSize:13,padding:"5px 8px",flex:1}}/>
                     </div>
-                    <input type="number" value={item.price} step="0.01"
+                    <input type="number" value={item.price} step="0.05"
                       onChange={e=>setScanItems(items=>items.map((it,i)=>i===idx?{...it,price:parseFloat(e.target.value)||0}:it))}
-                      style={{...S.inp,width:80,textAlign:"right",padding:"4px 8px",fontSize:13,marginLeft:8}}/>
+                      style={{...S.inp,width:80,textAlign:"right",padding:"5px 8px",fontSize:13,marginLeft:8}}/>
                   </div>
                   <div style={S.row}>
-                    <span style={{fontSize:12,color:"#64748b",flexShrink:0}}>Kategorie:</span>
-                    <select value={item.catId} style={{...S.sel,padding:"4px 8px",fontSize:12}}
+                    <span style={{fontSize:12,color:C.sub,flexShrink:0}}>Kategorie:</span>
+                    <select value={item.catId} style={{...S.sel,padding:"5px 8px",fontSize:12}}
                       onChange={e=>setScanItems(items=>items.map((it,i)=>i===idx?{...it,catId:e.target.value}:it))}>
                       {state.categories.map(c=><option key={c.id} value={c.id}>{c.icon} {c.name}</option>)}
                     </select>
@@ -368,17 +409,17 @@ function App() {
         </div>
       )}
 
-      {/* ── TRANSACTIONS ── */}
-      {tab==="transactions" && (
-        <div style={S.sec} className="fade-in">
-          <div style={{...S.btw,marginBottom:16}}>
-            <div style={{fontSize:16,fontWeight:600,color:"#f8fafc"}}>Buchungen</div>
+      {/* TRANSACTIONS */}
+      {tab==="transactions"&&(
+        <div style={S.sec} className="fade">
+          <div style={{...S.btw,marginBottom:14}}>
+            <div style={{fontSize:16,fontWeight:600}}>Buchungen</div>
             <button style={S.btn()} onClick={()=>setShowTx(true)}>+ Neu</button>
           </div>
 
-          {showTx && (
-            <div style={{...S.card,border:"1px solid rgba(99,102,241,0.4)"}}>
-              <div style={{fontSize:13,fontWeight:600,color:"#a5b4fc",marginBottom:14}}>Neue Buchung</div>
+          {showTx&&(
+            <div style={{...S.card,border:"1px solid #bfdbfe"}}>
+              <div style={{fontSize:13,fontWeight:600,color:C.primary,marginBottom:14}}>Neue Buchung</div>
               <div style={{marginBottom:10}}>
                 <div style={S.lbl}>Bezeichnung</div>
                 <input style={S.inp} placeholder="z.B. Migros Einkauf" value={newTx.name}
@@ -408,22 +449,22 @@ function App() {
           )}
 
           {state.categories.map(cat=>{
-            const txs = monthTxs.filter(t=>t.category===cat.id);
-            if(!txs.length) return null;
-            return (
+            const txs=monthTxs.filter(t=>t.category===cat.id);
+            if(!txs.length)return null;
+            return(
               <div key={cat.id} style={{marginBottom:16}}>
-                <div style={{fontSize:12,color:cat.color,fontWeight:600,letterSpacing:"0.08em",textTransform:"uppercase",marginBottom:8}}>
+                <div style={{fontSize:12,color:cat.color,fontWeight:600,letterSpacing:"0.06em",textTransform:"uppercase",marginBottom:8}}>
                   {cat.icon} {cat.name} — {fmt(txs.reduce((a,t)=>a+t.amount,0))}
                 </div>
                 {txs.map(t=>(
                   <div key={t.id} style={{...S.card,padding:"12px 16px",marginBottom:8,display:"flex",justifyContent:"space-between",alignItems:"center"}}>
                     <div>
                       <div style={{fontSize:13}}>{t.name}</div>
-                      <div style={{fontSize:11,color:"#64748b",marginTop:2}}>{t.date}</div>
+                      <div style={{fontSize:11,color:C.muted,marginTop:2}}>{t.date}</div>
                     </div>
                     <div style={S.row}>
-                      <span style={{color:"#f87171",fontSize:14,fontWeight:600}}>-{fmt(t.amount)}</span>
-                      <button style={{background:"none",border:"none",color:"#475569",cursor:"pointer",fontSize:16,padding:4}}
+                      <span style={{color:C.danger,fontSize:14,fontWeight:600}}>-{fmt(t.amount)}</span>
+                      <button style={{background:"none",border:"none",color:C.muted,cursor:"pointer",fontSize:18,padding:4,lineHeight:1}}
                         onClick={()=>delTx(t.id)}>✕</button>
                     </div>
                   </div>
@@ -431,23 +472,23 @@ function App() {
               </div>
             );
           })}
-          {monthTxs.length===0&&!showTx && (
-            <div style={{...S.card,textAlign:"center",color:"#475569"}}>Keine Buchungen im {MONTHS_DE[month.month]}</div>
+          {monthTxs.length===0&&!showTx&&(
+            <div style={{...S.card,textAlign:"center",color:C.muted}}>Keine Buchungen im {MONTHS[month.month]}</div>
           )}
         </div>
       )}
 
-      {/* ── BUDGET ── */}
-      {tab==="budget" && (
-        <div style={S.sec} className="fade-in">
-          <div style={{...S.btw,marginBottom:16}}>
-            <div style={{fontSize:16,fontWeight:600,color:"#f8fafc"}}>Budget & Kategorien</div>
+      {/* BUDGET */}
+      {tab==="budget"&&(
+        <div style={S.sec} className="fade">
+          <div style={{...S.btw,marginBottom:14}}>
+            <div style={{fontSize:16,fontWeight:600}}>Budget & Kategorien</div>
             <button style={S.btn()} onClick={()=>setShowCat(true)}>+ Kategorie</button>
           </div>
 
-          {showCat && (
-            <div style={{...S.card,border:"1px solid rgba(99,102,241,0.4)"}}>
-              <div style={{fontSize:13,fontWeight:600,color:"#a5b4fc",marginBottom:14}}>Neue Kategorie</div>
+          {showCat&&(
+            <div style={{...S.card,border:"1px solid #bfdbfe"}}>
+              <div style={{fontSize:13,fontWeight:600,color:C.primary,marginBottom:14}}>Neue Kategorie</div>
               <div style={{marginBottom:10}}>
                 <div style={S.lbl}>Name</div>
                 <input style={S.inp} placeholder="Kategoriename" value={newCat.name} onChange={e=>setNewCat(c=>({...c,name:e.target.value}))}/>
@@ -459,7 +500,7 @@ function App() {
                 </div>
                 <div>
                   <div style={S.lbl}>Farbe</div>
-                  <input type="color" value={newCat.color} style={{...S.inp,padding:4,height:42}} onChange={e=>setNewCat(c=>({...c,color:e.target.value}))}/>
+                  <input type="color" value={newCat.color} style={{...S.inp,padding:4,height:44}} onChange={e=>setNewCat(c=>({...c,color:e.target.value}))}/>
                 </div>
               </div>
               <div style={S.row}>
@@ -475,58 +516,73 @@ function App() {
                 <div style={S.row}>
                   <span style={{fontSize:22}}>{cat.icon}</span>
                   <div>
-                    <div style={{fontSize:13,fontWeight:600,color:"#f8fafc"}}>{cat.name}</div>
-                    <div style={{fontSize:11,color:"#64748b",marginTop:1}}>{fmt(spent[cat.id]||0)} ausgegeben</div>
+                    <div style={{fontSize:13,fontWeight:600}}>{cat.name}</div>
+                    <div style={{fontSize:11,color:C.muted,marginTop:1}}>{fmt(spent[cat.id]||0)} ausgegeben</div>
                   </div>
                 </div>
                 <div style={S.row}>
-                  {editBudget===cat.id ? (
-                    <input type="number" autoFocus style={{...S.inp,width:90,padding:"6px 8px",fontSize:13}}
+                  {editBudget===cat.id?(
+                    <input type="number" autoFocus
+                      style={{...S.inp,width:95,padding:"6px 8px",fontSize:13}}
                       defaultValue={state.budgets[cat.id]||0}
-                      onBlur={e=>{ setState(s=>({...s,budgets:{...s.budgets,[cat.id]:parseFloat(e.target.value)||0}})); setEditBudget(null); }}
+                      onBlur={e=>{setState(s=>({...s,budgets:{...s.budgets,[cat.id]:parseFloat(e.target.value)||0}}));setEditBudget(null);}}
                       onKeyDown={e=>{if(e.key==="Enter")e.target.blur();}}/>
-                  ) : (
+                  ):(
                     <button style={{...S.btn("ghost"),padding:"6px 12px",fontSize:13}} onClick={()=>setEditBudget(cat.id)}>
                       {fmt(state.budgets[cat.id]||0)}
                     </button>
                   )}
-                  {!["lebensmittel","miete","sonstiges"].includes(cat.id) && (
-                    <button style={{background:"none",border:"none",color:"#475569",cursor:"pointer",fontSize:16,padding:"4px 6px"}}
+                  {!["lebensmittel","miete","sonstiges"].includes(cat.id)&&(
+                    <button style={{background:"none",border:"none",color:C.muted,cursor:"pointer",fontSize:18,padding:"3px 5px",lineHeight:1}}
                       onClick={()=>delCat(cat.id)}>✕</button>
                   )}
                 </div>
               </div>
-              <div style={{marginTop:10,height:4,borderRadius:99,background:"rgba(255,255,255,0.06)",overflow:"hidden"}}>
-                <div style={{height:"100%",borderRadius:99,background:cat.color,width:`${pct(spent[cat.id]||0,state.budgets[cat.id]||1)}%`,transition:"width 0.5s ease"}}/>
+              <div style={{marginTop:10,height:4,borderRadius:99,background:C.border,overflow:"hidden"}}>
+                <div style={{height:"100%",borderRadius:99,background:cat.color,width:`${pct(spent[cat.id]||0,state.budgets[cat.id]||1)}%`,transition:"width 0.4s ease"}}/>
               </div>
             </div>
           ))}
 
-          <div style={{...S.card,marginTop:8,border:"1px solid rgba(74,222,128,0.2)"}}>
+          {/* Einkommen */}
+          <div style={{...S.card,border:"1px solid #bbf7d0"}}>
             <div style={{...S.btw,marginBottom:12}}>
-              <div style={{fontSize:14,fontWeight:600,color:"#4ade80"}}>💰 Einkommen</div>
+              <div style={{fontSize:14,fontWeight:600,color:C.green}}>💰 Einkommen</div>
               <button style={{...S.btn("ghost"),padding:"4px 10px",fontSize:12}}
-                onClick={()=>{ setIncEdit({...state.income}); setEditInc(true); }}>Bearbeiten</button>
+                onClick={()=>{
+                  setIncEdit({adult1:String(state.income.adult1),adult2:String(state.income.adult2),child:String(state.income.child)});
+                  setEditInc(true);
+                }}>Bearbeiten</button>
             </div>
-            {editInc ? (
+            {editInc?(
               <>
                 {[["adult1","Erwachsener 1"],["adult2","Erwachsener 2"],["child","Kinderzulage"]].map(([k,label])=>(
                   <div key={k} style={{marginBottom:10}}>
                     <div style={S.lbl}>{label}</div>
-                    <input type="number" style={S.inp} value={incEdit[k]}
-                      onChange={e=>setIncEdit(i=>({...i,[k]:parseFloat(e.target.value)||0}))}/>
+                    {/* FIX 4: type=text damit leeres Feld und Dezimalzeichen funktionieren */}
+                    <input type="text" inputMode="decimal" style={S.inp}
+                      value={incEdit[k]}
+                      onChange={e=>setIncEdit(i=>({...i,[k]:e.target.value}))}
+                      placeholder="0.00"/>
                   </div>
                 ))}
                 <div style={S.row}>
-                  <button style={S.btn()} onClick={()=>{ setState(s=>({...s,income:incEdit})); setEditInc(false); }}>Speichern</button>
+                  <button style={S.btn()} onClick={()=>{
+                    const parsed={
+                      adult1:parseFloat(String(incEdit.adult1).replace(",","."))||0,
+                      adult2:parseFloat(String(incEdit.adult2).replace(",","."))||0,
+                      child: parseFloat(String(incEdit.child).replace(",","."))||0,
+                    };
+                    setState(s=>({...s,income:parsed}));setEditInc(false);
+                  }}>Speichern</button>
                   <button style={S.btn("ghost")} onClick={()=>setEditInc(false)}>Abbrechen</button>
                 </div>
               </>
-            ) : (
+            ):(
               [["adult1","Erwachsener 1"],["adult2","Erwachsener 2"],["child","Kinderzulage"]].map(([k,label])=>(
                 <div key={k} style={{...S.btw,marginBottom:8}}>
-                  <span style={{fontSize:13,color:"#94a3b8"}}>{label}</span>
-                  <span style={{fontSize:13,color:"#4ade80",fontWeight:600}}>{fmt(state.income[k])}</span>
+                  <span style={{fontSize:13,color:C.sub}}>{label}</span>
+                  <span style={{fontSize:13,color:C.green,fontWeight:600}}>{fmt(state.income[k])}</span>
                 </div>
               ))
             )}
@@ -534,45 +590,43 @@ function App() {
         </div>
       )}
 
-      {/* ── EINSTELLUNGEN ── */}
-      {tab==="settings" && (
-        <div style={S.sec} className="fade-in">
+      {/* EINSTELLUNGEN */}
+      {tab==="settings"&&(
+        <div style={S.sec} className="fade">
           <div style={S.card}>
-            <div style={{fontSize:15,fontWeight:600,color:"#f8fafc",marginBottom:6}}>App-Info</div>
-            <div style={{fontSize:12,color:"#64748b",marginBottom:4}}>Familienbudget CH · PWA</div>
-            <div style={{fontSize:12,color:"#64748b"}}>Alle Daten lokal auf diesem Gerät gespeichert.</div>
+            <div style={{fontSize:15,fontWeight:600,marginBottom:4}}>App-Info</div>
+            <div style={{fontSize:12,color:C.sub}}>Familienbudget CH · PWA · alle Daten lokal gespeichert</div>
           </div>
           <div style={S.card}>
-            <div style={{fontSize:14,fontWeight:600,color:"#f8fafc",marginBottom:12}}>Zusammenfassung</div>
+            <div style={{fontSize:14,fontWeight:600,marginBottom:12}}>Zusammenfassung</div>
             {[
-              ["Buchungen gesamt", state.transactions.length],
-              ["Kategorien", state.categories.length],
-              ["Aktueller Monat", monthTxs.length+" Buchungen"],
-              ["Monatseinkommen", fmt(totalIncome)],
+              ["Buchungen gesamt",state.transactions.length],
+              ["Kategorien",state.categories.length],
+              ["Dieser Monat",monthTxs.length+" Buchungen"],
+              ["Monatseinkommen",fmt(totalIncome)],
             ].map(([k,v])=>(
               <div key={k} style={{...S.btw,marginBottom:10}}>
-                <span style={{color:"#94a3b8",fontSize:13}}>{k}</span>
-                <span style={{fontSize:13,color:"#e2e8f0"}}>{v}</span>
+                <span style={{color:C.sub,fontSize:13}}>{k}</span>
+                <span style={{fontSize:13,fontWeight:500}}>{v}</span>
               </div>
             ))}
           </div>
           <div style={S.card}>
-            <div style={{fontSize:14,fontWeight:600,color:"#f8fafc",marginBottom:8}}>App installieren</div>
-            <div style={{fontSize:12,color:"#64748b",marginBottom:12}}>
-              iOS: Teilen-Button → «Zum Home-Bildschirm»{"\n"}
-              Android: Browser-Menü → «App installieren»
+            <div style={{fontSize:14,fontWeight:600,marginBottom:8}}>App installieren</div>
+            <div style={{fontSize:12,color:C.sub,lineHeight:1.6}}>
+              <b>iOS Safari:</b> Teilen ⬆ → «Zum Home-Bildschirm»<br/>
+              <b>Android Chrome:</b> Menü → «App installieren»
             </div>
           </div>
           <button style={{...S.btn("danger"),width:"100%",marginBottom:8}}
-            onClick={()=>{ if(window.confirm("Alle Daten löschen? Dies kann nicht rückgängig gemacht werden."))
-              { localStorage.removeItem(STORAGE_KEY); setState(DEFAULT_STATE); } }}>
+            onClick={()=>{if(window.confirm("Alle Daten löschen? Nicht rückgängig machbar.")){localStorage.removeItem(STORAGE_KEY);setState(DEFAULT);}}}>
             🗑 Alle Daten zurücksetzen
           </button>
         </div>
       )}
 
-      {/* ── NAV ── */}
-      <nav style={S.nav}>
+      {/* NAV */}
+      <nav id="nav-bar" style={S.nav}>
         {[
           ["dashboard","⬡","Übersicht"],
           ["scanner","⊙","Scanner"],
@@ -580,8 +634,8 @@ function App() {
           ["budget","◈","Budget"],
           ["settings","⚙","Einst."],
         ].map(([id,icon,label])=>(
-          <button key={id} style={S.navBtn(tab===id)} onClick={()=>setTab(id)}>
-            <span style={{fontSize:18}}>{icon}</span>
+          <button key={id} style={S.nBtn(tab===id)} onClick={()=>setTab(id)}>
+            <span style={{fontSize:20}}>{icon}</span>
             <span>{label}</span>
           </button>
         ))}
@@ -594,35 +648,27 @@ ReactDOM.createRoot(document.getElementById("root")).render(<App/>);
 </script>
 
 <script>
-// ─── Service Worker ───────────────────────────────────────────────────────────
-if("serviceWorker" in navigator) {
-  const SW_CODE = `
-const CACHE = "familienbudget-v1";
-const ASSETS = [self.location.href];
-self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE).then(c => c.addAll(ASSETS)));
-  self.skipWaiting();
-});
-self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(keys =>
-    Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))
-  ));
+if("serviceWorker" in navigator){
+  const SW=`
+const CACHE="familienbudget-v3";
+self.addEventListener("install",e=>{self.skipWaiting();});
+self.addEventListener("activate",e=>{
+  e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n!==CACHE).map(n=>caches.delete(n)))));
   self.clients.claim();
 });
-self.addEventListener("fetch", e => {
-  if(e.request.method!=="GET") return;
-  if(e.request.url.includes("api.anthropic.com")||e.request.url.includes("fonts.googleapis.com")||e.request.url.includes("cdnjs")) return;
+self.addEventListener("fetch",e=>{
+  if(e.request.method!=="GET")return;
+  const u=e.request.url;
+  if(u.includes("api.anthropic.com")||u.includes("fonts.googleapis")||u.includes("cdnjs"))return;
   e.respondWith(
-    caches.match(e.request).then(cached => cached || fetch(e.request).then(res => {
-      if(res.ok){ const c=res.clone(); caches.open(CACHE).then(cache=>cache.put(e.request,c)); }
-      return res;
+    caches.match(e.request).then(hit=>hit||fetch(e.request).then(r=>{
+      if(r.ok){const c=r.clone();caches.open(CACHE).then(ca=>ca.put(e.request,c));}
+      return r;
     }))
   );
-});
-`;
-  const blob = new Blob([SW_CODE], {type:"application/javascript"});
-  const url  = URL.createObjectURL(blob);
-  navigator.serviceWorker.register(url).catch(()=>{});
+});`;
+  const blob=new Blob([SW],{type:"application/javascript"});
+  navigator.serviceWorker.register(URL.createObjectURL(blob)).catch(()=>{});
 }
 </script>
 </body>
